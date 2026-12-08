@@ -12,7 +12,7 @@
 | 2026-12-07 | 知识库 | 学习计划与笔记（口令站） | https://fadewalk.github.io/study/ |
 | 2026-12-05 | 知识库 | AI Infra 可视化学习课程 | https://fadewalk.github.io/ai-infra-visual-course/ |
 | 2026-12-01 | 项目 | 更夫 Gengfu | https://fadewalk.github.io/gengfu/ |
-| 2026-11-29 | 知识库 | 量化开源笔记（口令站） | https://fadewalk.github.io/quant-course/ |
+| 2026-11-29 | 知识库 | 统计学习笔记（口令站） | https://fadewalk.github.io/quant-course/ |
 | 2026-11-27 | 项目 | KubeOsprey | https://fadewalk.github.io/kube-osprey/ |
 | 2026-10-29 | 图集 | BK-Lite 架构图集 | https://fadewalk.github.io/bk-lite-architecture/ |
 | 2026-10-27 | 项目 | Ops-CMDB | https://fadewalk.github.io/ops-cmdb/ |
