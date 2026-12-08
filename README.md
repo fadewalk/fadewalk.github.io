@@ -8,7 +8,7 @@
 
 | 日期 | 栏目 | 条目 | 地址 |
 |------|------|------|------|
-| 2026-12-08 | 知识库 | 数据分析笔记（口令站） | https://fadewalk.github.io/quant-course/ |
+| 2026-12-08 | 知识库 | 数据分析笔记（口令站） | https://fadewalk.github.io/data-analysis-notes/ |
 | 2026-12-07 | 知识库 | AI-Fundamentals 知识库 | https://fadewalk.github.io/AI-fundamentals/ |
 | 2026-12-07 | 知识库 | 学习计划与笔记（口令站） | https://fadewalk.github.io/study/ |
 | 2026-12-05 | 知识库 | AI Infra 可视化学习课程 | https://fadewalk.github.io/ai-infra-visual-course/ |
