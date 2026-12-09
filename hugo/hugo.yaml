@@ -1,0 +1,84 @@
+# 工程札记 · 个人站点门户 — Hugo + OINK
+# 单页门户：中文单语，暖纸配色（paper）为默认外观，暗色只作为读者自选。
+title: 工程札记
+baseURL: https://fadewalk.github.io/
+defaultContentLanguage: zh
+enableRobotsTXT: true
+enableEmoji: true
+timeZone: Asia/Shanghai
+# 单页门户没有分类页，别生成空的 tags/categories
+disableKinds: [taxonomy, term]
+
+languages:
+  zh:
+    label: 简体中文
+    locale: zh-CN
+    weight: 1
+    title: 工程札记
+    hasCJKLanguage: true
+    params:
+      description: 工程 / AI / 数据方向的学习笔记与开源项目集：四个知识库、三个项目、一套架构图集。
+    menus:
+      main:
+        - identifier: knowledge
+          name: 知识库
+          url: '#knowledge'
+          weight: 10
+          params:
+            icon: none
+        - identifier: projects
+          name: 项目
+          url: '#projects'
+          weight: 20
+          params:
+            icon: none
+        - identifier: github
+          name: GitHub
+          url: https://github.com/fadewalk
+          weight: 30
+          params:
+            icon: fa-brands fa-github
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+    parser:
+      attribute:
+        block: true
+      autoHeadingIDType: github
+      wrapStandAloneImageWithinParagraph: false
+  highlight:
+    noClasses: false
+
+outputs:
+  home: [HTML]
+  page: [HTML]
+  section: [HTML]
+
+params:
+  description: 工程 / AI / 数据方向的学习笔记与开源项目集。
+  logo: icons/mark.svg
+  copyright:
+    authors: 工程札记
+    from_year: 2026
+  footer_center_info: '构建于 [Hugo](https://gohugo.io/) + [Oink](https://oink.pgsty.com/)'
+  ui:
+    # paper：暖纸底、墨色字，替代原站点的深蓝黑底
+    preset: paper
+    preset_menu: [paper, slate, github, ink, news, terminal]
+    dark_mode: true
+    footer_style: slim
+    page_width: normal
+    landing_search: false
+    # 标题与品牌用宋体，正文用系统黑体：保留原来「纸面笔记」的阅读感
+    fonts:
+      ui: "-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif"
+      heading: "'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'STSong', serif"
+      display: "'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'STSong', serif"
+      brand: "'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', serif"
+      meta: "'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+
+module:
+  imports:
+    - path: github.com/pgsty/oink

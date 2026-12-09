@@ -1,0 +1,90 @@
+# 首页就是这张文件：sections 是顺序，每个键是一块内容。
+# 改顺序 = 改数组顺序；下线一块 = 删掉一行或写 enabled: false。
+sections:
+  - hero
+  - metrics
+  - { type: cards, key: knowledge }
+  - { type: cards, key: projects }
+
+hero:
+  eyebrow: 工程 · AI · 数据
+  align: center
+  title_lines:
+    - 工程札记
+  lead: 学到、做到的，都写成笔记放在这里。四个知识库、三个开源项目、一套架构图集，都长期维护、持续更新。
+  note: 最近更新 2026-12-08 · 两个站点需要口令
+  note_icon: fa-regular fa-clock
+  actions:
+    - { label: 浏览知识库, url: '#knowledge', icon: fa-solid fa-book-open, style: primary }
+    - { label: GitHub, url: 'https://github.com/fadewalk', icon: fa-brands fa-github, style: ghost, external: true }
+
+metrics:
+  items:
+    - { value: 4, label: 知识库, desc: '统计 / AI 基建 / 学习计划 / 课程', icon: fa-solid fa-book }
+    - { value: 3, label: 开源项目, desc: '告警 / 多集群 / CMDB', icon: fa-solid fa-cube }
+    - { value: 1, label: 架构图集, desc: 'BK-Lite · 13 张交互图', icon: fa-solid fa-sitemap }
+    - { value: 8, label: 个站点, desc: '全部托管在 GitHub Pages', icon: fa-solid fa-globe }
+
+knowledge:
+  eyebrow: 知识库
+  title: 四套笔记，按主题读下去
+  desc: 每套都按目录顺序排好，从第一页能一直读到最后一页。
+  columns: 2
+  link_label: 打开
+  items:
+    - title: 数据分析笔记
+      meta: '知识库 · 2026-12-08 · 🔒 口令站'
+      icon: fa-solid fa-chart-line
+      desc: 从统计基础到回测与模拟盘：11 个模块 44 篇，附一条贯穿实战线。
+      url: 'https://fadewalk.github.io/data-analysis-notes/'
+      external: true
+    - title: AI-Fundamentals 知识库
+      meta: '知识库 · 2026-12-07'
+      icon: fa-solid fa-microchip
+      desc: AI 基础设施知识库：GPU 硬件架构、CUDA / DPU / NPU 编程、大模型、RAG 与 AI Agent。
+      url: 'https://fadewalk.github.io/AI-fundamentals/'
+      external: true
+    - title: 学习计划与笔记
+      meta: '知识库 · 2026-12-07 · 🔒 口令站'
+      icon: fa-solid fa-list-check
+      desc: 个人的学习计划与学习笔记。
+      url: 'https://fadewalk.github.io/study/'
+      external: true
+    - title: AI Infra 可视化学习课程
+      meta: '知识库 · 2026-12-05'
+      icon: fa-solid fa-diagram-project
+      desc: 从 SRE 到 AI Infra：GPU 训练 / 推理 / 调度入门的可视化学习路径。
+      url: 'https://fadewalk.github.io/ai-infra-visual-course/'
+      external: true
+
+projects:
+  eyebrow: 项目与图集
+  title: 自己写的工具，和一张架构地图
+  desc: 都在 GitHub 上开源，Issue 和 PR 都收。
+  columns: 2
+  link_label: 打开
+  items:
+    - title: 更夫 Gengfu
+      meta: '项目 · 2026-12-01'
+      icon: fa-solid fa-bell
+      desc: 开源告警聚合与 AI 事件管理平台——监控交给夜莺们，告警之后的事交给更夫（基于 keephq/keep）。
+      url: 'https://fadewalk.github.io/gengfu/'
+      external: true
+    - title: KubeOsprey
+      meta: '项目 · 2026-11-27'
+      icon: fa-solid fa-cubes
+      desc: 单二进制的 Kubernetes 多集群工作台：运维、可观测性、访问控制与 AI 辅助排障（kite 独立分支）。
+      url: 'https://fadewalk.github.io/kube-osprey/'
+      external: true
+    - title: Ops-CMDB
+      meta: '项目 · 2026-10-27'
+      icon: fa-solid fa-database
+      desc: 蓝鲸配置平台独立部署版：Vue3 前端全量替换 + 自研 IAM（Casbin 边缘授权），单容器开箱即用。
+      url: 'https://fadewalk.github.io/ops-cmdb/'
+      external: true
+    - title: BK-Lite 架构图集
+      meta: '图集 · 2026-10-29'
+      icon: fa-solid fa-sitemap
+      desc: 13 张交互式架构理解图（Archify 生成），随上游 TencentBlueKing/bk-lite 同步更新。
+      url: 'https://fadewalk.github.io/bk-lite-architecture/'
+      external: true

@@ -1,0 +1,263 @@
+/* 工程札记 · 站点自有样式
+   主题只提供 paper 预设的骨架，这里做三件事：
+   1) 把蓝色主按钮换成墨色，和宋体标题的气质统一；
+   2) 顶部留一层极淡的暖光，纸面不至于死平；
+   3) 指标区与卡片去「仪表盘感」，改成纸面排版的样式。
+
+   注意：paper 预设对 Landing 的覆盖写在 `[data-td-preset='paper']
+   .td-landing-landing`（0,2,0），所以凡是改这些变量的地方，
+   选择器必须带上同样的前缀，否则压不住。 */
+
+/* ---------- 墨色主按钮 + 暖光（与 paper 预设同权重，靠后加载生效） ---------- */
+[data-td-preset='paper'] .td-landing-landing {
+  --td-grid: rgba(33, 32, 28, 0.028);
+  --td-glow-opacity: 1;
+  --td-primary-bg: #21201c;
+  --td-primary-bg-hover: #000;
+  --td-primary-fg: #f7f6f3;
+  --td-primary-shadow: 0 8px 22px rgba(33, 32, 28, 0.16);
+  --td-primary-shadow-hover: 0 12px 28px rgba(33, 32, 28, 0.22);
+}
+
+[data-td-preset='paper'][data-bs-theme='dark'] .td-landing-landing {
+  --td-grid: rgba(236, 233, 227, 0.03);
+  --td-primary-bg: #ece9e3;
+  --td-primary-bg-hover: #fbf9f4;
+  --td-primary-fg: #161513;
+  --td-primary-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  --td-primary-shadow-hover: 0 12px 30px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- 顶部暖光 ---------- */
+.td-landing-hero__glow {
+  background:
+    radial-gradient(44% 38% at 72% 2%, rgba(192, 118, 74, 0.12), transparent 72%),
+    radial-gradient(40% 36% at 14% 94%, rgba(47, 103, 147, 0.06), transparent 74%);
+}
+
+[data-bs-theme='dark'] .td-landing-hero__glow {
+  opacity: 0.6;
+}
+
+/* 方格纸只留在首屏，越往下越淡，正文区回到干净的纸面 */
+.td-landing-landing::before {
+  background-size: 44px 44px;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1), transparent 760px);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1), transparent 760px);
+}
+
+/* ---------- 导航：只留宋体字标 ---------- */
+.td-site-header .td-nav-logo {
+  display: none;
+}
+
+.td-site-header .td-nav-title {
+  font-size: 1.12rem;
+  letter-spacing: 0.1em;
+}
+
+/* 主题在 992px 以下只留图标，本站没有图形 logo，改为继续显示字标 */
+@media (max-width: 991.98px) {
+  .td-site-header .td-nav-title {
+    display: inline-block;
+  }
+}
+
+/* 小屏上说明文字会折行，时钟图标悬在左边很难看，干脆收掉 */
+@media (max-width: 560px) {
+  .td-landing-hero__note i {
+    display: none;
+  }
+
+  .td-landing-hero__note {
+    font-size: 0.72rem;
+  }
+}
+
+/* ---------- 首屏 ---------- */
+.td-landing-hero__eyebrow {
+  color: var(--td-muted);
+  letter-spacing: 0.26em;
+}
+
+.td-landing-hero__eyebrow .td-landing-status-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--td-copper);
+  box-shadow: 0 0 0 4px rgba(156, 85, 48, 0.12);
+}
+
+[data-td-preset='paper'] .td-landing-landing .td-landing-hero__title {
+  font-weight: 700;
+  letter-spacing: 0.045em;
+}
+
+.td-landing-hero__lead {
+  line-height: 1.85;
+}
+
+/* 中文不要在「三 / 个开源项目」这种词中间断行：只在标点处换行 */
+.td-landing-hero.td-landing-hero--center .td-landing-hero__lead {
+  max-width: 600px;
+  text-wrap: wrap;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.td-landing-hero__note i {
+  color: var(--td-muted);
+  font-size: 0.78em;
+}
+
+.td-landing-button {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- 指标：改成一条纸面数字带 ---------- */
+.td-landing-section {
+  padding: clamp(48px, 4.6vw, 76px) 0;
+}
+
+.td-landing-metrics {
+  padding-top: clamp(34px, 3vw, 46px);
+  padding-bottom: clamp(38px, 3.4vw, 52px);
+  background: transparent;
+}
+
+.td-landing-metric-grid {
+  gap: 0;
+}
+
+@media (min-width: 560px) {
+  .td-landing-metric + .td-landing-metric {
+    border-inline-start: 1px solid var(--td-line);
+  }
+}
+
+.td-landing-metric {
+  padding: 10px 16px 14px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  gap: 2px;
+}
+
+.td-landing-metric:hover {
+  transform: none;
+  border-color: transparent;
+}
+
+.td-landing-metric > i {
+  display: none;
+}
+
+.td-landing-metric strong {
+  font-size: clamp(2rem, 3.2vw, 2.9rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+}
+
+.td-landing-metric span {
+  color: var(--td-ink);
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+}
+
+.td-landing-metric small {
+  margin-top: 4px;
+  color: var(--td-muted);
+  font-family: var(--td-meta-font-family);
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- 区块标题 ---------- */
+.td-landing-section__head h2 {
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.td-landing-section__eyebrow span {
+  letter-spacing: 0.22em;
+}
+
+/* 标题旁的装饰线只留一条渐隐的细线，去掉中间那颗小圆点 */
+.td-landing-section__eyebrow i::before {
+  display: none;
+}
+
+/* ---------- 卡片 ---------- */
+.td-landing-card-grid {
+  gap: 20px;
+}
+
+.td-landing-cards-section .td-landing-card {
+  position: relative;
+  padding: 26px 26px 22px;
+  border-radius: 14px;
+}
+
+.td-landing-card__media {
+  width: 46px;
+  height: 46px;
+  margin-bottom: 18px;
+  border-color: color-mix(in srgb, var(--td-copper) 24%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--td-copper) 8%, transparent);
+  color: var(--td-copper);
+  font-size: 1.15rem;
+}
+
+.td-landing-card h3 {
+  font-family: var(--td-heading-font-family);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.td-landing-card__meta {
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: none;
+}
+
+.td-landing-card__description {
+  font-size: 0.92rem;
+  line-height: 1.78;
+}
+
+.td-landing-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 44px -24px rgba(33, 32, 28, 0.4);
+}
+
+[data-bs-theme='dark'] .td-landing-card:hover {
+  box-shadow: 0 20px 44px -24px rgba(0, 0, 0, 0.7);
+}
+
+/* 整张卡片可点：把底部的「打开」链接拉伸到卡片边界 */
+.td-landing-cards-section .td-landing-card > .td-landing-card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.td-landing-card-link {
+  padding-top: 20px;
+  letter-spacing: 0.04em;
+  color: var(--td-copper);
+}
+
+.td-landing-card-link:hover {
+  color: color-mix(in srgb, var(--td-copper) 78%, #000);
+}
+
+/* ---------- 页脚 ---------- */
+.td-shell-footline {
+  font-family: var(--td-meta-font-family);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+}

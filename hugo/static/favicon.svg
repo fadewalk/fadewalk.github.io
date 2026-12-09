@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="工程札记">
+  <rect x="4" y="4" width="56" height="56" rx="15" fill="#21201c"/>
+  <path d="M19 23h26M19 41h26M32 23v18" fill="none" stroke="#f4f1ea" stroke-width="5.5" stroke-linecap="round"/>
+  <circle cx="47" cy="17" r="4.2" fill="#c0764a"/>
+</svg>

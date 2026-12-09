@@ -1,0 +1,6 @@
+# Hugo 构建产物与本地缓存
+hugo/public/
+hugo/resources/
+hugo/.hugo_build.lock
+
+.DS_Store
