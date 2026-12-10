@@ -12,7 +12,7 @@ hero:
   title_lines:
     - 工程札记
   lead: 工程、AI 与数据方向的长期整理：四套知识库、三个开源项目、一套架构图集，持续更新。
-  note: 最近更新 2026-12-08 · 两个站点需要口令
+  note: 最近更新 2026-12-08
   note_icon: fa-regular fa-clock
   actions:
     - { label: 浏览知识库, url: '#knowledge', icon: fa-solid fa-book-open, style: primary }
@@ -33,7 +33,7 @@ knowledge:
   link_label: 打开
   items:
     - title: 数据分析笔记
-      meta: '知识库 · 2026-12-08 · 🔒 口令站'
+      meta: '知识库 · 2026-12-08'
       icon: fa-solid fa-chart-line
       desc: 从统计基础到回测与模拟盘：11 个模块 44 篇，附一条贯穿实战线。
       url: 'https://fadewalk.github.io/data-analysis-notes/'
@@ -45,7 +45,7 @@ knowledge:
       url: 'https://fadewalk.github.io/AI-fundamentals/'
       external: true
     - title: 学习计划与笔记
-      meta: '知识库 · 2026-12-07 · 🔒 口令站'
+      meta: '知识库 · 2026-12-07'
       icon: fa-solid fa-list-check
       desc: 按阶段推进的学习计划与配套笔记。
       url: 'https://fadewalk.github.io/study/'
