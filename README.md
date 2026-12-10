@@ -2,7 +2,7 @@
 
 工程 / AI / 数据方向的知识库、开源项目与架构图集入口。
 
-站点用 **Hugo + [Oink](https://oink.pgsty.com/)** 构建，首页是 Oink 的 Landing 布局，默认 **paper（暖纸）** 配色，右上角外观菜单可切暗色或其它预设。
+站点用 **Hugo + [Oink](https://oink.pgsty.com/)** 构建，首页是 Oink 的 Landing 布局，默认 **深色（paper 预设的暖黑）**，右上角外观菜单可切浅色、跟随系统或其它预设。
 
 ## 结构
 
@@ -47,6 +47,5 @@ GitHub Pages 从 `main` 根目录发布，推送后即生效。`hugo/public/` �
 | 2026-12-01 | 项目 | 更夫 Gengfu | https://fadewalk.github.io/gengfu/ |
 | 2026-11-27 | 项目 | KubeOsprey | https://fadewalk.github.io/kube-osprey/ |
 | 2026-10-29 | 图集 | BK-Lite 架构图集 | https://fadewalk.github.io/bk-lite-architecture/ |
-| 2026-10-27 | 项目 | Ops-CMDB | https://fadewalk.github.io/ops-cmdb/ |
 
 > 旧的单文件 `index.html` 版首页、Foam / MkDocs 笔记模板都保留在 git 历史里（`gh-pages` 分支是旧的 MkDocs 部署，已不再使用）。

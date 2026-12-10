@@ -1,5 +1,5 @@
 # 工程札记 · 个人站点门户 — Hugo + OINK
-# 单页门户：中文单语，暖纸配色（paper）为默认外观，暗色只作为读者自选。
+# 单页门户：中文单语，paper 预设 + 深色为默认外观（hooks/head-end.html 首次访问写入 dark）。
 title: 工程札记
 baseURL: https://fadewalk.github.io/
 defaultContentLanguage: zh

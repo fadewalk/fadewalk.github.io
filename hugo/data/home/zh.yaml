@@ -11,7 +11,7 @@ hero:
   align: center
   title_lines:
     - 工程札记
-  lead: 工程、AI 与数据方向的长期整理：四套知识库、三个开源项目、一套架构图集，持续更新。
+  lead: 工程、AI 与数据方向的长期整理：四套知识库、两个开源项目、一套架构图集，持续更新。
   note: 最近更新 2026-12-08
   note_icon: fa-regular fa-clock
   actions:
@@ -21,9 +21,9 @@ hero:
 metrics:
   items:
     - { value: 4, label: 知识库, desc: '统计 / AI 基建 / 学习计划 / 课程', icon: fa-solid fa-book }
-    - { value: 3, label: 开源项目, desc: '告警 / 多集群 / CMDB', icon: fa-solid fa-cube }
+    - { value: 2, label: 开源项目, desc: '告警 / 多集群', icon: fa-solid fa-cube }
     - { value: 1, label: 架构图集, desc: 'BK-Lite · 13 张交互图', icon: fa-solid fa-sitemap }
-    - { value: 8, label: 个站点, desc: '全部托管在 GitHub Pages', icon: fa-solid fa-globe }
+    - { value: 7, label: 个站点, desc: '全部托管在 GitHub Pages', icon: fa-solid fa-globe }
 
 knowledge:
   eyebrow: 知识库
@@ -61,7 +61,7 @@ projects:
   eyebrow: 项目与图集
   title: 开源工具与架构图集
   desc: 全部在 GitHub 开源，Issue 和 PR 都收。
-  columns: 2
+  columns: 3
   link_label: 打开
   items:
     - title: 更夫 Gengfu
@@ -75,12 +75,6 @@ projects:
       icon: fa-solid fa-cubes
       desc: 单二进制的 Kubernetes 多集群工作台：运维、可观测性、访问控制与 AI 辅助排障（kite 独立分支）。
       url: 'https://fadewalk.github.io/kube-osprey/'
-      external: true
-    - title: Ops-CMDB
-      meta: '项目 · 2026-10-27'
-      icon: fa-solid fa-database
-      desc: 蓝鲸配置平台独立部署版：Vue3 前端全量替换 + 自研 IAM（Casbin 边缘授权），单容器开箱即用。
-      url: 'https://fadewalk.github.io/ops-cmdb/'
       external: true
     - title: BK-Lite 架构图集
       meta: '图集 · 2026-10-29'

@@ -1,0 +1,22 @@
+{{/* 默认外观：深色。
+     主题首帧脚本优先读 localStorage，没有记录时跟随系统；这里在它之后、
+     </head> 之前补一步：首次访问且读者没选过时写入 dark 并立即应用，
+     所以不会出现先亮后暗的闪屏。右上角外观菜单仍可切回浅色或跟随系统。 */}}
+<script>
+  (function () {
+    var key = 'td-color-theme';
+    try {
+      if (localStorage.getItem(key) !== null) return;
+      localStorage.setItem(key, 'dark');
+      var root = document.documentElement;
+      root.setAttribute('data-bs-theme', 'dark');
+      root.setAttribute('data-td-color-mode', 'dark');
+      root.classList.add('dark-mode');
+      root.setAttribute('data-theme', 'dark');
+      document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
+        var canvas = meta.getAttribute('data-td-canvas-dark');
+        if (canvas) meta.setAttribute('content', canvas);
+      });
+    } catch (e) {}
+  })();
+</script>
