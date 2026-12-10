@@ -17,7 +17,7 @@ languages:
     title: 工程札记
     hasCJKLanguage: true
     params:
-      description: 工程 / AI / 数据方向的学习笔记与开源项目集：四个知识库、三个项目、一套架构图集。
+      description: 工程 / AI / 数据方向的长期笔记与开源项目：四套知识库、三个工具、一套架构图集。
     menus:
       main:
         - identifier: knowledge
@@ -57,7 +57,7 @@ outputs:
   section: [HTML]
 
 params:
-  description: 工程 / AI / 数据方向的学习笔记与开源项目集。
+  description: 工程 / AI / 数据方向的长期笔记与开源项目。
   logo: icons/mark.svg
   copyright:
     authors: 工程札记

@@ -11,7 +11,7 @@ hero:
   align: center
   title_lines:
     - 工程札记
-  lead: 学到、做到的，都写成笔记放在这里。四个知识库、三个开源项目、一套架构图集，都长期维护、持续更新。
+  lead: 工程、AI 与数据方向的长期整理：四套知识库、三个开源项目、一套架构图集，持续更新。
   note: 最近更新 2026-12-08 · 两个站点需要口令
   note_icon: fa-regular fa-clock
   actions:
@@ -47,7 +47,7 @@ knowledge:
     - title: 学习计划与笔记
       meta: '知识库 · 2026-12-07 · 🔒 口令站'
       icon: fa-solid fa-list-check
-      desc: 个人的学习计划与学习笔记。
+      desc: 按阶段推进的学习计划与配套笔记。
       url: 'https://fadewalk.github.io/study/'
       external: true
     - title: AI Infra 可视化学习课程
@@ -59,8 +59,8 @@ knowledge:
 
 projects:
   eyebrow: 项目与图集
-  title: 自己写的工具，和一张架构地图
-  desc: 都在 GitHub 上开源，Issue 和 PR 都收。
+  title: 开源工具与架构图集
+  desc: 全部在 GitHub 开源，Issue 和 PR 都收。
   columns: 2
   link_label: 打开
   items:
