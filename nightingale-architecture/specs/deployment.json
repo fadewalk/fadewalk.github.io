@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "生产部署拓扑",
+    "locale": "zh-CN",
+    "output": "deployment.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/ccfos/nightingale.git",
+      "provider": "github",
+      "revision": "1d5ce7cc36225f0eee061363dc880714e6ee53a2"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "browser",
+      "type": "external",
+      "label": "浏览器",
+      "sublabel": "运维 / 值班",
+      "sources": [
+        {
+          "path": "center/router/router.go",
+          "line": 235,
+          "end_line": 270,
+          "label": "前端 NoRoute 回退"
+        }
+      ]
+    },
+    {
+      "id": "edge",
+      "type": "external",
+      "label": "反向代理",
+      "sublabel": "Nginx / Ingress · TLS",
+      "sources": [
+        {
+          "path": "docker/compose-bridge/docker-compose.yaml",
+          "line": 1,
+          "end_line": 40,
+          "label": "compose 端口映射"
+        }
+      ]
+    },
+    {
+      "id": "n9e",
+      "type": "backend",
+      "label": "n9e 服务端",
+      "sublabel": "center · alert · pushgw",
+      "sources": [
+        {
+          "path": "cmd/center/main.go",
+          "line": 25,
+          "end_line": 40
+        },
+        {
+          "path": "etc/config.toml",
+          "line": 1,
+          "end_line": 12
+        }
+      ]
+    },
+    {
+      "id": "collectors",
+      "type": "external",
+      "label": "采集器集群",
+      "sublabel": "Categraf / Telegraf",
+      "sources": [
+        {
+          "path": "docker/compose-bridge/docker-compose.yaml",
+          "line": 93,
+          "end_line": 110
+        }
+      ]
+    },
+    {
+      "id": "mysql",
+      "type": "database",
+      "label": "MySQL",
+      "sublabel": "元数据 · 规则 · 事件",
+      "sources": [
+        {
+          "path": "docker/compose-bridge/docker-compose.yaml",
+          "line": 10,
+          "end_line": 30
+        }
+      ]
+    },
+    {
+      "id": "redis",
+      "type": "database",
+      "label": "Redis",
+      "sublabel": "缓存 · PubSub",
+      "sources": [
+        {
+          "path": "docker/compose-bridge/docker-compose.yaml",
+          "line": 30,
+          "end_line": 50
+        }
+      ]
+    },
+    {
+      "id": "vm",
+      "type": "database",
+      "label": "VictoriaMetrics",
+      "sublabel": "指标长期存储",
+      "sources": [
+        {
+          "path": "docker/compose-bridge/docker-compose.yaml",
+          "line": 56,
+          "end_line": 68
+        }
+      ]
+    },
+    {
+      "id": "ibex",
+      "type": "external",
+      "label": "Ibex 任务节点",
+      "sublabel": "脚本执行 · 自愈",
+      "sources": [
+        {
+          "path": "center/center.go",
+          "line": 215,
+          "end_line": 218
+        }
+      ]
+    },
+    {
+      "id": "notify",
+      "type": "external",
+      "label": "通知渠道",
+      "sublabel": "钉钉 · 飞书 · 邮件",
+      "sources": [
+        {
+          "path": "alert/sender/provider",
+          "label": "渠道实现"
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "接入层",
+      "wraps": [
+        "browser",
+        "edge"
+      ],
+      "pad": 18
+    },
+    {
+      "kind": "region",
+      "label": "数据层",
+      "wraps": [
+        "mysql",
+        "redis",
+        "vm"
+      ],
+      "pad": 18
+    },
+    {
+      "kind": "region",
+      "label": "被管节点",
+      "wraps": [
+        "collectors",
+        "ibex"
+      ],
+      "pad": 18
+    }
+  ],
+  "connections": [
+    {
+      "from": "browser",
+      "to": "edge",
+      "label": "HTTPS 443"
+    },
+    {
+      "from": "edge",
+      "to": "n9e",
+      "label": "反代 /api/n9e、/v1/n9e",
+      "variant": "emphasis"
+    },
+    {
+      "from": "collectors",
+      "to": "n9e",
+      "label": "remote write :17000",
+      "variant": "emphasis"
+    },
+    {
+      "from": "n9e",
+      "to": "mysql",
+      "label": "元数据 / 规则"
+    },
+    {
+      "from": "n9e",
+      "to": "redis",
+      "label": "缓存 / PubSub"
+    },
+    {
+      "from": "n9e",
+      "to": "vm",
+      "label": "读写指标",
+      "variant": "emphasis"
+    },
+    {
+      "from": "n9e",
+      "to": "ibex",
+      "label": "任务下发",
+      "variant": "dashed"
+    },
+    {
+      "from": "n9e",
+      "to": "notify",
+      "label": "告警通知",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "最小生产形态",
+      "items": [
+        "n9e 单进程 + MySQL + Redis + VictoriaMetrics 即可跑起来，Categraf 负责采集",
+        "对外只需暴露 17000：页面、API、remote write 都走这一个端口",
+        "前面挂 Nginx / Ingress 做 TLS 与统一入口，/api/n9e 和 /v1/n9e 都要转发"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "扩容时的分界线",
+      "items": [
+        "无状态部分（center / alert）可多副本，但规则评估按 datasource 哈希分片，副本数变化会重新分片",
+        "内置 TSDB 不能多副本：每个实例各写本地盘，查询会静默缺数据",
+        "告警通知与 Ibex 都是出站依赖，网络策略要单独放行",
+        "SSO / OIDC 是可选接入，登录链路走浏览器 → IdP → center，图中省略"
+      ]
+    }
+  ]
+}

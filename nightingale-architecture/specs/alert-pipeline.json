@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "一次告警评估与通知的完整时序",
+    "locale": "zh-CN",
+    "output": "alert-pipeline.html",
+    "quality_profile": "showcase",
+    "viewBox": [
+      1080,
+      660
+    ],
+    "repository": {
+      "url": "https://github.com/ccfos/nightingale.git",
+      "provider": "github",
+      "revision": "1d5ce7cc36225f0eee061363dc880714e6ee53a2"
+    }
+  },
+  "participants": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "值班 / 运维"
+    },
+    {
+      "id": "web",
+      "type": "frontend",
+      "label": "Web 控制台"
+    },
+    {
+      "id": "api",
+      "type": "security",
+      "label": "center API",
+      "sublabel": "/api/n9e",
+      "sources": [
+        {
+          "path": "center/router/router.go",
+          "line": 273,
+          "end_line": 289,
+          "label": "路由分组"
+        }
+      ]
+    },
+    {
+      "id": "mysql",
+      "type": "database",
+      "label": "MySQL",
+      "sublabel": "规则 / 事件",
+      "sources": [
+        {
+          "path": "storage/storage.go",
+          "line": 9,
+          "end_line": 16
+        },
+        {
+          "path": "models/alert_rule.go",
+          "line": 66,
+          "end_line": 90,
+          "label": "AlertRule 模型"
+        }
+      ]
+    },
+    {
+      "id": "scheduler",
+      "type": "backend",
+      "label": "评估调度",
+      "sublabel": "每 9s 同步规则",
+      "sources": [
+        {
+          "path": "alert/eval/alert_rule.go",
+          "line": 44,
+          "end_line": 84,
+          "label": "同步循环"
+        },
+        {
+          "path": "alert/eval/eval.go",
+          "line": 120,
+          "end_line": 134,
+          "label": "注册 cron"
+        }
+      ]
+    },
+    {
+      "id": "datasource",
+      "type": "backend",
+      "label": "数据源适配",
+      "sublabel": "多协议取数",
+      "sources": [
+        {
+          "path": "datasource/datasource.go",
+          "line": 27,
+          "end_line": 120,
+          "label": "数据源类型"
+        },
+        {
+          "path": "alert/eval/eval.go",
+          "line": 218,
+          "end_line": 227,
+          "label": "按类型取数"
+        }
+      ]
+    },
+    {
+      "id": "tsdb",
+      "type": "database",
+      "label": "VM 指标库",
+      "sublabel": "VictoriaMetrics",
+      "sources": [
+        {
+          "path": "docker/compose-bridge/docker-compose.yaml",
+          "line": 56,
+          "end_line": 68
+        }
+      ]
+    },
+    {
+      "id": "processor",
+      "type": "backend",
+      "label": "事件与分发",
+      "sublabel": "process / dispatch",
+      "sources": [
+        {
+          "path": "alert/process/process.go",
+          "line": 133,
+          "end_line": 160,
+          "label": "Handle"
+        },
+        {
+          "path": "alert/process/process.go",
+          "line": 508,
+          "end_line": 520,
+          "label": "fireEvent"
+        },
+        {
+          "path": "alert/dispatch/dispatch.go",
+          "line": 169,
+          "end_line": 232,
+          "label": "通知规则处理"
+        }
+      ]
+    },
+    {
+      "id": "notify",
+      "type": "external",
+      "label": "通知媒介",
+      "sublabel": "钉钉 / 飞书 / 邮件",
+      "sources": [
+        {
+          "path": "alert/alert.go",
+          "line": 147,
+          "end_line": 160,
+          "label": "发送器初始化"
+        },
+        {
+          "path": "alert/sender/provider",
+          "label": "渠道实现"
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": 160,
+      "to": 270,
+      "label": "规则写入"
+    },
+    {
+      "from": 280,
+      "to": 405,
+      "label": "规则同步与评估"
+    },
+    {
+      "from": 415,
+      "to": 560,
+      "label": "事件处理与通知"
+    }
+  ],
+  "messages": [
+    {
+      "from": "user",
+      "to": "web",
+      "y": 170,
+      "label": "创建 / 修改规则"
+    },
+    {
+      "from": "web",
+      "to": "api",
+      "y": 200,
+      "label": "POST 规则",
+      "variant": "emphasis"
+    },
+    {
+      "from": "api",
+      "to": "mysql",
+      "y": 230,
+      "label": "写入 alert_rule"
+    },
+    {
+      "from": "mysql",
+      "to": "api",
+      "y": 260,
+      "label": "返回规则 ID",
+      "variant": "return"
+    },
+    {
+      "from": "scheduler",
+      "to": "datasource",
+      "y": 290,
+      "label": "到点执行 PromQL",
+      "variant": "emphasis",
+      "note": "每 9s 同步规则"
+    },
+    {
+      "from": "datasource",
+      "to": "tsdb",
+      "y": 340,
+      "label": "查询序列"
+    },
+    {
+      "from": "tsdb",
+      "to": "datasource",
+      "y": 370,
+      "label": "samples",
+      "variant": "return"
+    },
+    {
+      "from": "datasource",
+      "to": "scheduler",
+      "y": 400,
+      "label": "AnomalyPoint",
+      "variant": "return"
+    },
+    {
+      "from": "scheduler",
+      "to": "processor",
+      "y": 430,
+      "label": "Handle(points)"
+    },
+    {
+      "from": "processor",
+      "to": "mysql",
+      "y": 460,
+      "label": "写事件"
+    },
+    {
+      "from": "processor",
+      "to": "notify",
+      "y": 490,
+      "label": "匹配规则发送",
+      "variant": "emphasis",
+      "note": "规则 → 模板 → 发送"
+    },
+    {
+      "from": "notify",
+      "to": "user",
+      "y": 556,
+      "label": "渠道通知",
+      "variant": "return"
+    }
+  ]
+}

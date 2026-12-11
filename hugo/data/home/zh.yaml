@@ -22,7 +22,7 @@ metrics:
   items:
     - { value: 4, label: 知识库, desc: '统计 / AI 基建 / 学习计划 / 课程', icon: fa-solid fa-book }
     - { value: 2, label: 开源项目, desc: '告警 / 多集群', icon: fa-solid fa-cube }
-    - { value: 2, label: 架构图集, desc: 'BK-Lite 13 张 · 夜莺 1 张', icon: fa-solid fa-sitemap }
+    - { value: 2, label: 架构图集, desc: 'BK-Lite 13 张 · 夜莺 8 张', icon: fa-solid fa-sitemap }
     - { value: 7, label: 个站点, desc: '全部托管在 GitHub Pages', icon: fa-solid fa-globe }
 
 knowledge:
@@ -82,9 +82,9 @@ projects:
       desc: 13 张交互式架构理解图（Archify 生成），随上游 TencentBlueKing/bk-lite 同步更新。
       url: 'https://fadewalk.github.io/bk-lite-architecture/'
       external: true
-    - title: 夜莺前后端架构
+    - title: 夜莺架构图集
       meta: '图集 · 2026-12-11'
       icon: fa-solid fa-sitemap
-      desc: 基于 ccfos/nightingale main 最新代码（v9）生成，覆盖前后端、告警评估、写入与 AI 链路。
+      desc: 8 张交互式架构图，覆盖前端、后端、告警评估、写入、数据源、AI 与部署，基于 2026-12 最新代码。
       url: 'https://fadewalk.github.io/nightingale-architecture/'
       external: true

@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "AI Agent 一次对话的调用时序",
+    "locale": "zh-CN",
+    "output": "ai-agent.html",
+    "quality_profile": "showcase",
+    "viewBox": [
+      1085,
+      700
+    ],
+    "repository": {
+      "url": "https://github.com/ccfos/nightingale.git",
+      "provider": "github",
+      "revision": "1d5ce7cc36225f0eee061363dc880714e6ee53a2"
+    }
+  },
+  "participants": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "运维工程师"
+    },
+    {
+      "id": "fe",
+      "type": "frontend",
+      "label": "AI 助手面板"
+    },
+    {
+      "id": "api",
+      "type": "security",
+      "label": "center 路由",
+      "sublabel": "/assistant/*",
+      "sources": [
+        {
+          "path": "center/router/router.go",
+          "line": 735,
+          "end_line": 747,
+          "label": "助手路由"
+        }
+      ]
+    },
+    {
+      "id": "state",
+      "type": "security",
+      "label": "消息状态 / 锁",
+      "sublabel": "Redis",
+      "sources": [
+        {
+          "path": "center/router/router_ai_assistant.go",
+          "line": 32,
+          "end_line": 56,
+          "label": "MessageState"
+        },
+        {
+          "path": "center/router/router_ai_assistant.go",
+          "line": 1377,
+          "end_line": 1400,
+          "label": "assistantStream"
+        }
+      ]
+    },
+    {
+      "id": "agent",
+      "type": "backend",
+      "label": "AI Agent",
+      "sublabel": "Run + Skill",
+      "sources": [
+        {
+          "path": "aiagent/agent.go",
+          "line": 43,
+          "end_line": 120,
+          "label": "NewAgent / Run"
+        },
+        {
+          "path": "aiagent/skill",
+          "label": "Skill 实现"
+        }
+      ]
+    },
+    {
+      "id": "llm",
+      "type": "external",
+      "label": "LLM 服务",
+      "sublabel": "OpenAI 兼容",
+      "sources": [
+        {
+          "path": "aiagent/llm",
+          "label": "LLM 客户端"
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "type": "backend",
+      "label": "内置工具集",
+      "sublabel": "资产 / 事件 / 查询",
+      "sources": [
+        {
+          "path": "aiagent/tools",
+          "label": "工具注册"
+        }
+      ]
+    },
+    {
+      "id": "n9eapi",
+      "type": "backend",
+      "label": "n9e API",
+      "sublabel": "进程内 /api/n9e",
+      "sources": [
+        {
+          "path": "aiagent/a2a/mcp.go",
+          "line": 20,
+          "end_line": 90,
+          "label": "MCP transport"
+        }
+      ]
+    },
+    {
+      "id": "mcp",
+      "type": "external",
+      "label": "MCP Client",
+      "sublabel": "Claude / Cursor",
+      "sources": [
+        {
+          "path": "center/router/router_a2a.go",
+          "line": 240,
+          "end_line": 260,
+          "label": "/mcp handler"
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": 160,
+      "to": 290,
+      "label": "对话接入"
+    },
+    {
+      "from": 300,
+      "to": 535,
+      "label": "推理与工具调用"
+    },
+    {
+      "from": 545,
+      "to": 600,
+      "label": "外部 Agent 接入"
+    }
+  ],
+  "messages": [
+    {
+      "from": "user",
+      "to": "fe",
+      "y": 170,
+      "label": "提问 / 选中事件"
+    },
+    {
+      "from": "fe",
+      "to": "api",
+      "y": 200,
+      "label": "POST /assistant/message/new",
+      "variant": "emphasis"
+    },
+    {
+      "from": "api",
+      "to": "state",
+      "y": 230,
+      "label": "ChatLock + 快照"
+    },
+    {
+      "from": "api",
+      "to": "agent",
+      "y": 260,
+      "label": "Run(AgentRequest)"
+    },
+    {
+      "from": "agent",
+      "to": "llm",
+      "y": 310,
+      "label": "Chat(messages, tools)",
+      "variant": "emphasis"
+    },
+    {
+      "from": "llm",
+      "to": "agent",
+      "y": 340,
+      "label": "tool_calls / 文本",
+      "variant": "return"
+    },
+    {
+      "from": "agent",
+      "to": "tools",
+      "y": 370,
+      "label": "执行工具调用"
+    },
+    {
+      "from": "tools",
+      "to": "n9eapi",
+      "y": 400,
+      "label": "HTTP 内部调用"
+    },
+    {
+      "from": "n9eapi",
+      "to": "tools",
+      "y": 430,
+      "label": "JSON 结果",
+      "variant": "return"
+    },
+    {
+      "from": "tools",
+      "to": "agent",
+      "y": 460,
+      "label": "ToolResult",
+      "variant": "return"
+    },
+    {
+      "from": "agent",
+      "to": "api",
+      "y": 490,
+      "label": "流式 token",
+      "variant": "return"
+    },
+    {
+      "from": "api",
+      "to": "fe",
+      "y": 520,
+      "label": "SSE stream",
+      "variant": "return"
+    },
+    {
+      "from": "mcp",
+      "to": "n9eapi",
+      "y": 550,
+      "label": "tools/list",
+      "variant": "dashed"
+    },
+    {
+      "from": "n9eapi",
+      "to": "mcp",
+      "y": 580,
+      "label": "MCP 响应",
+      "variant": "return"
+    }
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "数据源适配层",
+    "locale": "zh-CN",
+    "output": "datasource.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/ccfos/nightingale.git",
+      "provider": "github",
+      "revision": "1d5ce7cc36225f0eee061363dc880714e6ee53a2"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "callers",
+      "type": "backend",
+      "label": "查询调用方",
+      "sublabel": "告警引擎 · Explorer · API",
+      "sources": [
+        {
+          "path": "alert/eval/eval.go",
+          "line": 218,
+          "end_line": 227,
+          "label": "按规则类型取数"
+        }
+      ]
+    },
+    {
+      "id": "registry",
+      "type": "backend",
+      "label": "插件注册表",
+      "sublabel": "RegisterDatasource / GetDatasourceByType",
+      "sources": [
+        {
+          "path": "datasource/datasource.go",
+          "line": 93,
+          "end_line": 140,
+          "label": "注册与工厂"
+        }
+      ]
+    },
+    {
+      "id": "prom",
+      "type": "backend",
+      "label": "Prometheus",
+      "sublabel": "PromQL · VictoriaMetrics",
+      "tag": "指标",
+      "sources": [
+        {
+          "path": "datasource/prom",
+          "label": "Prometheus 插件"
+        }
+      ]
+    },
+    {
+      "id": "ck",
+      "type": "backend",
+      "label": "ClickHouse",
+      "sublabel": "SQL · 时序",
+      "tag": "指标",
+      "sources": [
+        {
+          "path": "datasource/ck",
+          "label": "ClickHouse 插件"
+        }
+      ]
+    },
+    {
+      "id": "iotdb",
+      "type": "backend",
+      "label": "IoTDB",
+      "sublabel": "时序数据库",
+      "tag": "指标",
+      "sources": [
+        {
+          "path": "datasource/iotdb",
+          "label": "IoTDB 插件"
+        }
+      ]
+    },
+    {
+      "id": "es",
+      "type": "backend",
+      "label": "Elasticsearch",
+      "sublabel": "Lucene / DSL",
+      "tag": "日志",
+      "sources": [
+        {
+          "path": "datasource/es",
+          "label": "Elasticsearch 插件"
+        }
+      ]
+    },
+    {
+      "id": "loki",
+      "type": "backend",
+      "label": "Loki",
+      "sublabel": "LogQL",
+      "tag": "日志",
+      "sources": [
+        {
+          "path": "datasource/loki",
+          "label": "Loki 插件"
+        }
+      ]
+    },
+    {
+      "id": "victorialogs",
+      "type": "backend",
+      "label": "VictoriaLogs",
+      "sublabel": "LogsQL",
+      "tag": "日志",
+      "sources": [
+        {
+          "path": "datasource/victorialogs",
+          "label": "VictoriaLogs 插件"
+        }
+      ]
+    },
+    {
+      "id": "mysql",
+      "type": "backend",
+      "label": "MySQL",
+      "sublabel": "SQL 数据源",
+      "tag": "SQL",
+      "sources": [
+        {
+          "path": "datasource/mysql",
+          "label": "MySQL 插件"
+        }
+      ]
+    },
+    {
+      "id": "pgsql",
+      "type": "backend",
+      "label": "PostgreSQL",
+      "sublabel": "SQL 数据源",
+      "tag": "SQL",
+      "sources": [
+        {
+          "path": "datasource/postgresql",
+          "label": "PostgreSQL 插件"
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "指标类",
+      "wraps": [
+        "prom",
+        "ck",
+        "iotdb"
+      ],
+      "pad": 16
+    },
+    {
+      "kind": "region",
+      "label": "日志类",
+      "wraps": [
+        "es",
+        "loki",
+        "victorialogs"
+      ],
+      "pad": 16
+    },
+    {
+      "kind": "region",
+      "label": "SQL 类",
+      "wraps": [
+        "mysql",
+        "pgsql"
+      ],
+      "pad": 16
+    }
+  ],
+  "connections": [
+    {
+      "from": "callers",
+      "to": "registry",
+      "label": "按 plugin_type 取实例",
+      "variant": "emphasis"
+    },
+    {
+      "from": "registry",
+      "to": "prom"
+    },
+    {
+      "from": "registry",
+      "to": "ck"
+    },
+    {
+      "from": "registry",
+      "to": "iotdb"
+    },
+    {
+      "from": "registry",
+      "to": "es"
+    },
+    {
+      "from": "registry",
+      "to": "loki"
+    },
+    {
+      "from": "registry",
+      "to": "victorialogs"
+    },
+    {
+      "from": "registry",
+      "to": "mysql"
+    },
+    {
+      "from": "registry",
+      "to": "pgsql"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "九种注册类型",
+      "items": [
+        "datasource.go 里注册了 9 种：prometheus、elasticsearch、aliyun-sls、ck、mysql、pgsql、victorialogs、iotdb、loki",
+        "插件通过 init/RegisterDatasource 注册工厂，运行时用 plugin_type 实例化",
+        "SQL 类插件共用 dskit 的连接池与查询构造（dskit/sqlbase、dskit/pool）"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "为什么这层值得单独看",
+      "items": [
+        "告警规则、Explorer、日志查询三条入口最终都走同一套 Datasource 接口",
+        "接口只有 Init / Validate / MakeTSQuery / MakeLogQuery / QueryData / QueryLog 等少数方法",
+        "新增数据源不需要碰告警引擎，只要实现接口并注册"
+      ]
+    }
+  ]
+}

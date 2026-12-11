@@ -1,0 +1,406 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "夜莺前后端架构",
+    "locale": "zh-CN",
+    "output": "nightingale-architecture.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/ccfos/nightingale.git",
+      "provider": "github",
+      "revision": "1d5ce7cc36225f0eee061363dc880714e6ee53a2"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "browser",
+      "type": "external",
+      "label": "运维人员 / 浏览器",
+      "sublabel": "Web 控制台入口"
+    },
+    {
+      "id": "fe",
+      "type": "frontend",
+      "label": "n9e-fe 控制台",
+      "sublabel": "SPA · 静态资源内嵌",
+      "sources": [
+        {
+          "path": "fe.sh",
+          "line": 5,
+          "end_line": 26,
+          "label": "拉取 n9e-fe 并 statik 内嵌"
+        },
+        {
+          "path": "front/statik",
+          "label": "内嵌静态资源"
+        },
+        {
+          "path": "center/router/router.go",
+          "line": 279,
+          "end_line": 286,
+          "label": "/pub 静态资源"
+        }
+      ]
+    },
+    {
+      "id": "api",
+      "type": "security",
+      "label": "Gin API 层",
+      "sublabel": "/api/n9e · JWT · RBAC",
+      "sources": [
+        {
+          "path": "center/router/router.go",
+          "line": 273,
+          "end_line": 289,
+          "label": "路由与 API 分组"
+        },
+        {
+          "path": "center/router/router.go",
+          "line": 386,
+          "end_line": 414,
+          "label": "登录与 MCP OAuth"
+        }
+      ]
+    },
+    {
+      "id": "center",
+      "type": "backend",
+      "label": "center 业务服务",
+      "sublabel": "资产 · 数据源 · 用户 · 配置",
+      "sources": [
+        {
+          "path": "cmd/center/main.go",
+          "line": 25,
+          "end_line": 40
+        },
+        {
+          "path": "center/center.go",
+          "line": 49,
+          "end_line": 78
+        },
+        {
+          "path": "center/center.go",
+          "line": 193,
+          "end_line": 212
+        }
+      ]
+    },
+    {
+      "id": "alert",
+      "type": "backend",
+      "label": "告警引擎",
+      "sublabel": "调度 · 评估 · 分发",
+      "sources": [
+        {
+          "path": "alert/alert.go",
+          "line": 106,
+          "end_line": 156,
+          "label": "调度、分发、发送启动"
+        },
+        {
+          "path": "alert/eval/alert_rule.go",
+          "line": 44,
+          "end_line": 84,
+          "label": "规则同步与哈希分片"
+        }
+      ]
+    },
+    {
+      "id": "pushgw",
+      "type": "backend",
+      "label": "Pushgw 写入网关",
+      "sublabel": "remote write 接入",
+      "sources": [
+        {
+          "path": "pushgw/pushgw.go",
+          "line": 25,
+          "end_line": 60
+        },
+        {
+          "path": "pushgw/router/router.go",
+          "line": 105,
+          "end_line": 122
+        },
+        {
+          "path": "pushgw/router/router.go",
+          "line": 145,
+          "end_line": 156,
+          "label": "remote write 入口"
+        }
+      ]
+    },
+    {
+      "id": "datasource",
+      "type": "backend",
+      "label": "数据源适配层",
+      "sublabel": "PromQL / LogQL / SQL",
+      "sources": [
+        {
+          "path": "datasource/datasource.go",
+          "line": 27,
+          "end_line": 120,
+          "label": "数据源类型注册"
+        },
+        {
+          "path": "alert/eval/eval.go",
+          "line": 300,
+          "end_line": 360,
+          "label": "评估期查询"
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "type": "backend",
+      "label": "AI Agent + MCP",
+      "sublabel": "LLM · MCP · 工具集",
+      "sources": [
+        {
+          "path": "aiagent/agent.go",
+          "line": 42,
+          "end_line": 60
+        },
+        {
+          "path": "aiagent/a2a/mcp.go",
+          "line": 20,
+          "end_line": 50
+        }
+      ]
+    },
+    {
+      "id": "mysql",
+      "type": "database",
+      "label": "MySQL",
+      "sublabel": "元数据 · 规则 · 事件",
+      "sources": [
+        {
+          "path": "storage/storage.go",
+          "line": 9,
+          "end_line": 16
+        },
+        {
+          "path": "center/center.go",
+          "line": 72,
+          "end_line": 78
+        }
+      ]
+    },
+    {
+      "id": "redis",
+      "type": "database",
+      "label": "Redis",
+      "sublabel": "缓存 · PubSub · 心跳",
+      "sources": [
+        {
+          "path": "storage/redis.go",
+          "line": 34,
+          "end_line": 60
+        },
+        {
+          "path": "center/center.go",
+          "line": 89,
+          "end_line": 96
+        }
+      ]
+    },
+    {
+      "id": "tsdb",
+      "type": "database",
+      "label": "VictoriaMetrics",
+      "sublabel": "指标存储",
+      "sources": [
+        {
+          "path": "docker/compose-bridge/docker-compose.yaml",
+          "line": 56,
+          "end_line": 68
+        },
+        {
+          "path": "docker/compose-bridge/etc-nightingale/config.toml",
+          "line": 127,
+          "end_line": 142,
+          "label": "Writer 指向 VM"
+        }
+      ]
+    },
+    {
+      "id": "collectors",
+      "type": "external",
+      "label": "采集器",
+      "sublabel": "Categraf / Telegraf",
+      "sources": [
+        {
+          "path": "docker/compose-bridge/docker-compose.yaml",
+          "line": 93,
+          "end_line": 110,
+          "label": "Categraf 采集容器"
+        },
+        {
+          "path": "pushgw/router/router.go",
+          "line": 145,
+          "end_line": 156,
+          "label": "remote write 接收"
+        }
+      ]
+    },
+    {
+      "id": "notify",
+      "type": "external",
+      "label": "通知媒介",
+      "sublabel": "钉钉 / 飞书 / Webhook",
+      "sources": [
+        {
+          "path": "alert/alert.go",
+          "line": 147,
+          "end_line": 160,
+          "label": "通知发送初始化"
+        },
+        {
+          "path": "alert/sender/provider",
+          "label": "各通知渠道实现"
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "用户侧",
+      "wraps": [
+        "browser",
+        "fe"
+      ],
+      "pad": 18
+    },
+    {
+      "kind": "region",
+      "label": "n9e 服务端",
+      "wraps": [
+        "api",
+        "center",
+        "alert",
+        "datasource",
+        "ai"
+      ],
+      "pad": 20
+    },
+    {
+      "kind": "region",
+      "label": "数据层",
+      "wraps": [
+        "mysql",
+        "redis",
+        "tsdb"
+      ],
+      "pad": 18
+    }
+  ],
+  "connections": [
+    {
+      "from": "browser",
+      "to": "fe",
+      "label": "加载静态资源"
+    },
+    {
+      "from": "fe",
+      "to": "api",
+      "label": "REST · JWT",
+      "variant": "emphasis"
+    },
+    {
+      "from": "api",
+      "to": "center",
+      "label": "同进程路由"
+    },
+    {
+      "from": "api",
+      "to": "ai",
+      "label": "AI 对话"
+    },
+    {
+      "from": "center",
+      "to": "alert",
+      "label": "启动内嵌引擎",
+      "variant": "dashed"
+    },
+    {
+      "from": "center",
+      "to": "mysql",
+      "label": "GORM 读写"
+    },
+    {
+      "from": "center",
+      "to": "redis",
+      "label": "缓存 / PubSub"
+    },
+    {
+      "from": "alert",
+      "to": "datasource",
+      "label": "按规则查询"
+    },
+    {
+      "from": "datasource",
+      "to": "tsdb",
+      "label": "PromQL 读取",
+      "variant": "emphasis"
+    },
+    {
+      "from": "collectors",
+      "to": "pushgw",
+      "label": "remote write",
+      "variant": "emphasis"
+    },
+    {
+      "from": "pushgw",
+      "to": "tsdb",
+      "label": "批量写入",
+      "variant": "emphasis"
+    },
+    {
+      "from": "alert",
+      "to": "notify",
+      "label": "事件通知",
+      "variant": "dashed"
+    },
+    {
+      "from": "ai",
+      "to": "api",
+      "label": "MCP 工具复用",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "部署形态",
+      "items": [
+        "center 一个进程即可内嵌告警引擎与 Pushgw（center.go:136-139、203-209）",
+        "也可用 cmd/alert、cmd/pushgw 拆成独立进程，按数据源分片评估",
+        "内置 TSDB 仅适合单实例，多副本会静默丢指标（center.go:141-149）",
+        "边缘场景用 n9e-edge 在本地跑告警引擎，断网期间照常通知"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "两条数据通路",
+      "items": [
+        "写入通路：采集器 → Pushgw remote write → Writer → VictoriaMetrics",
+        "判定通路：告警规则 → 数据源适配层 → PromQL/LogQL 查询 → 事件",
+        "两者共用同一个 TSDB，不做数据搬运，只共享存储"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "AI 与自愈",
+      "items": [
+        "LLM 服务可接 OpenAI 兼容接口或自建模型",
+        "AI Agent 同时暴露 MCP（/mcp）与 A2A（/a2a），模型可自选",
+        "MCP 工具走进程内 transport 复用 /api/n9e，权限跟随调用者",
+        "告警自愈由内嵌 Ibex 下发脚本执行（center.go:215-218）"
+      ]
+    }
+  ]
+}

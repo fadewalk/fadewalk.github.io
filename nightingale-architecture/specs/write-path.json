@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "指标写入链路：从采集器到 TSDB",
+    "locale": "zh-CN",
+    "output": "write-path.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/ccfos/nightingale.git",
+      "provider": "github",
+      "revision": "1d5ce7cc36225f0eee061363dc880714e6ee53a2"
+    }
+  },
+  "stages": [
+    { "label": "采集" },
+    { "label": "接入" },
+    { "label": "解码与规整" },
+    { "label": "排队与转发" },
+    { "label": "存储" }
+  ],
+  "nodes": [
+    {
+      "id": "collectors",
+      "type": "external",
+      "label": "采集器",
+      "sublabel": "Categraf / Telegraf / Datadog",
+      "stage": 0,
+      "row": 2,
+      "tag": "Agent",
+      "sources": [
+        { "path": "docker/compose-bridge/docker-compose.yaml", "line": 93, "end_line": 110, "label": "Categraf 容器" }
+      ]
+    },
+    {
+      "id": "entry",
+      "type": "backend",
+      "label": "Pushgw 入口",
+      "sublabel": "/prometheus/v1/write",
+      "stage": 1,
+      "row": 2,
+      "tag": "Gin",
+      "sources": [
+        { "path": "pushgw/router/router.go", "line": 145, "end_line": 156, "label": "remote write 路由" }
+      ]
+    },
+    {
+      "id": "normalize",
+      "type": "backend",
+      "label": "解码与 ident 规整",
+      "sublabel": "snappy + protobuf",
+      "stage": 2,
+      "row": 2,
+      "sources": [
+        { "path": "pushgw/router/router_remotewrite.go", "line": 40, "end_line": 94, "label": "ident / hostname 归一" },
+        { "path": "pushgw/router/router_remotewrite.go", "line": 103, "end_line": 130, "label": "重复标签检查" }
+      ]
+    },
+    {
+      "id": "queue",
+      "type": "backend",
+      "label": "IdentQueue",
+      "sublabel": "按 writer 排队",
+      "stage": 3,
+      "row": 1,
+      "sources": [
+        { "path": "pushgw/writer/writer.go", "line": 439, "end_line": 470, "label": "PushSample" }
+      ]
+    },
+    {
+      "id": "writer",
+      "type": "backend",
+      "label": "Writer 批量转发",
+      "sublabel": "编码 · 重试 · 超时",
+      "stage": 3,
+      "row": 2,
+      "sources": [
+        { "path": "pushgw/writer/writer.go", "line": 184, "end_line": 240, "label": "Write / Post" },
+        { "path": "pushgw/writer/writer.go", "line": 52, "end_line": 100, "label": "marshal + snappy" }
+      ]
+    },
+    {
+      "id": "vm",
+      "type": "database",
+      "label": "VictoriaMetrics",
+      "sublabel": "外部 TSDB",
+      "stage": 4,
+      "row": 2,
+      "sources": [
+        { "path": "docker/compose-bridge/docker-compose.yaml", "line": 56, "end_line": 68 },
+        { "path": "docker/compose-bridge/etc-nightingale/config.toml", "line": 127, "end_line": 142, "label": "Writer 地址" }
+      ]
+    },
+    {
+      "id": "embedded",
+      "type": "database",
+      "label": "内置 TSDB",
+      "sublabel": "可选 · 仅单实例",
+      "stage": 4,
+      "row": 3,
+      "sources": [
+        { "path": "center/center.go", "line": 140, "end_line": 184, "label": "EmbeddedTSDB" }
+      ]
+    }
+  ],
+  "flows": [
+    { "from": "collectors", "to": "entry", "label": "remote write / Datadog / OpenTSDB", "variant": "emphasis" },
+    { "from": "entry", "to": "normalize", "label": "snappy → TimeSeries" },
+    { "from": "normalize", "to": "queue", "label": "PushSample", "variant": "emphasis" },
+    { "from": "queue", "to": "writer", "label": "批量取出" },
+    { "from": "writer", "to": "vm", "label": "protobuf + snappy POST", "variant": "emphasis" },
+    { "from": "writer", "to": "embedded", "label": "可选写入", "variant": "dashed" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "三种写入协议归一",
+      "items": [
+        "Prometheus remote write、Datadog series、OpenTSDB put 都从 Pushgw 进入",
+        "先在路由层把 agent_hostname / host 归一成 ident，后续规则与资产才能对齐",
+        "重复 label 名直接拒绝，避免异常请求把后续查询放大成 DoS"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Writer 是性能边界",
+      "items": [
+        "每个目标 TSDB 一个 writer + IdentQueue，按 ident 保序批量发送",
+        "编码走池化缓冲的 proto.Marshal + snappy，官方注释里这块曾占约 10% CPU",
+        "写失败按 retry_count / retry_interval 重试；内置 TSDB 只适合单实例"
+      ]
+    }
+  ]
+}

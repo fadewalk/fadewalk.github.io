@@ -1,0 +1,333 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "夜莺后端模块架构",
+    "locale": "zh-CN",
+    "output": "backend.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/ccfos/nightingale.git",
+      "provider": "github",
+      "revision": "1d5ce7cc36225f0eee061363dc880714e6ee53a2"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "cmd-center",
+      "type": "backend",
+      "label": "center 进程入口",
+      "sublabel": "配置 · 日志 · 数据库迁移",
+      "sources": [
+        {
+          "path": "cmd/center/main.go",
+          "line": 25,
+          "end_line": 40
+        },
+        {
+          "path": "center/center.go",
+          "line": 49,
+          "end_line": 78,
+          "label": "Initialize"
+        }
+      ]
+    },
+    {
+      "id": "http",
+      "type": "backend",
+      "label": "Gin HTTP 引擎",
+      "sublabel": "中间件 · 路由挂载",
+      "sources": [
+        {
+          "path": "pkg/httpx/httpx.go",
+          "line": 173,
+          "end_line": 210,
+          "label": "GinEngine"
+        },
+        {
+          "path": "center/center.go",
+          "line": 205,
+          "end_line": 212,
+          "label": "挂载四组路由"
+        }
+      ]
+    },
+    {
+      "id": "router-center",
+      "type": "backend",
+      "label": "center 路由",
+      "sublabel": "/api/n9e 业务 API",
+      "sources": [
+        {
+          "path": "center/router/router.go",
+          "line": 273,
+          "end_line": 289,
+          "label": "路由与 API 分组"
+        }
+      ]
+    },
+    {
+      "id": "router-alert",
+      "type": "backend",
+      "label": "alert 路由",
+      "sublabel": "事件 · 评估记录 · 日志",
+      "sources": [
+        {
+          "path": "alert/router/router.go",
+          "line": 1,
+          "end_line": 60,
+          "label": "告警路由注册"
+        }
+      ]
+    },
+    {
+      "id": "router-pushgw",
+      "type": "backend",
+      "label": "pushgw 路由",
+      "sublabel": "remote write · Datadog",
+      "sources": [
+        {
+          "path": "pushgw/router/router.go",
+          "line": 105,
+          "end_line": 122
+        },
+        {
+          "path": "pushgw/router/router.go",
+          "line": 145,
+          "end_line": 156,
+          "label": "写入入口"
+        }
+      ]
+    },
+    {
+      "id": "services",
+      "type": "backend",
+      "label": "业务服务与模型",
+      "sublabel": "models · 认证 · 集成",
+      "sources": [
+        {
+          "path": "center/center.go",
+          "line": 193,
+          "end_line": 203,
+          "label": "路由依赖装配"
+        },
+        {
+          "path": "models",
+          "label": "领域模型"
+        }
+      ]
+    },
+    {
+      "id": "memsto",
+      "type": "backend",
+      "label": "内存缓存",
+      "sublabel": "规则 · 机器 · 数据源 · 通知",
+      "sources": [
+        {
+          "path": "center/center.go",
+          "line": 111,
+          "end_line": 125,
+          "label": "16 类 memsto 缓存"
+        }
+      ]
+    },
+    {
+      "id": "alert",
+      "type": "backend",
+      "label": "告警引擎",
+      "sublabel": "评估 · 处理 · 分发",
+      "sources": [
+        {
+          "path": "alert/alert.go",
+          "line": 106,
+          "end_line": 166,
+          "label": "Start 初始化"
+        }
+      ]
+    },
+    {
+      "id": "pushgw",
+      "type": "backend",
+      "label": "写入网关",
+      "sublabel": "Pushgw · Writer",
+      "sources": [
+        {
+          "path": "pushgw/pushgw.go",
+          "line": 25,
+          "end_line": 60,
+          "label": "Initialize"
+        }
+      ]
+    },
+    {
+      "id": "mysql",
+      "type": "database",
+      "label": "MySQL",
+      "sublabel": "元数据 · 规则 · 事件",
+      "sources": [
+        {
+          "path": "storage/storage.go",
+          "line": 9,
+          "end_line": 16,
+          "label": "GORM 初始化"
+        },
+        {
+          "path": "center/center.go",
+          "line": 72,
+          "end_line": 78,
+          "label": "Migrate"
+        }
+      ]
+    },
+    {
+      "id": "redis",
+      "type": "database",
+      "label": "Redis",
+      "sublabel": "缓存 · PubSub · 心跳",
+      "sources": [
+        {
+          "path": "storage/redis.go",
+          "line": 34,
+          "end_line": 60
+        },
+        {
+          "path": "center/center.go",
+          "line": 89,
+          "end_line": 96
+        }
+      ]
+    },
+    {
+      "id": "tsdb",
+      "type": "database",
+      "label": "TSDB",
+      "sublabel": "内置可选 / 外部 VictoriaMetrics",
+      "sources": [
+        {
+          "path": "center/center.go",
+          "line": 140,
+          "end_line": 184,
+          "label": "内置 TSDB 与数据源注册"
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "center 单进程",
+      "wraps": [
+        "cmd-center",
+        "http",
+        "router-center",
+        "router-alert",
+        "router-pushgw",
+        "services",
+        "memsto",
+        "alert",
+        "pushgw"
+      ],
+      "pad": 22
+    },
+    {
+      "kind": "region",
+      "label": "数据层",
+      "wraps": [
+        "mysql",
+        "redis",
+        "tsdb"
+      ],
+      "pad": 18
+    }
+  ],
+  "connections": [
+    {
+      "from": "cmd-center",
+      "to": "http",
+      "label": "启动 HTTP",
+      "variant": "emphasis"
+    },
+    {
+      "from": "http",
+      "to": "router-center",
+      "label": "挂载 center 路由"
+    },
+    {
+      "from": "http",
+      "to": "router-alert",
+      "label": "挂载 alert 路由"
+    },
+    {
+      "from": "http",
+      "to": "router-pushgw",
+      "label": "挂载 pushgw 路由"
+    },
+    {
+      "from": "router-center",
+      "to": "services",
+      "label": "业务调用"
+    },
+    {
+      "from": "services",
+      "to": "memsto",
+      "label": "读写缓存"
+    },
+    {
+      "from": "services",
+      "to": "mysql",
+      "label": "GORM"
+    },
+    {
+      "from": "memsto",
+      "to": "redis",
+      "label": "缓存 / PubSub"
+    },
+    {
+      "from": "cmd-center",
+      "to": "alert",
+      "label": "启动内嵌引擎",
+      "variant": "dashed"
+    },
+    {
+      "from": "cmd-center",
+      "to": "pushgw",
+      "label": "NewWriters",
+      "variant": "dashed"
+    },
+    {
+      "from": "alert",
+      "to": "tsdb",
+      "label": "查询 / 写入数据源"
+    },
+    {
+      "from": "pushgw",
+      "to": "tsdb",
+      "label": "remote write",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "一个进程，四种路由",
+      "items": [
+        "center 启动时把 center / alert / pushgw / tsdb 四组路由挂到同一个 Gin 引擎",
+        "alert 与 pushgw 也有独立 cmd，可按需拆进程部署",
+        "内置 TSDB 只适合单实例：多副本会各自写本地盘，查询静默缺数据（center.go:141-149）"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "缓存是隐形的耦合点",
+      "items": [
+        "16 类 memsto 缓存从 MySQL 同步，告警引擎、路由、鉴权都直接读缓存",
+        "Redis 承载缓存失效广播与心跳，不是纯可选组件",
+        "改数据库字段时，别忘了对应 cache 的 reload 逻辑",
+        "Ibex 自愈与三个清理 cron 也由 center 启动，图中省略以免连线穿过数据层"
+      ]
+    }
+  ]
+}

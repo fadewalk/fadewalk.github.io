@@ -1,0 +1,327 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "n9e-fe 前端架构",
+    "locale": "zh-CN",
+    "output": "frontend.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/n9e/fe.git",
+      "provider": "github",
+      "revision": "b8089a289a7aa20b323fd5a63c87ee2177c86c60"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "browser",
+      "type": "external",
+      "label": "浏览器",
+      "sublabel": "运维人员入口"
+    },
+    {
+      "id": "entry",
+      "type": "frontend",
+      "label": "React 入口",
+      "sublabel": "main.tsx · App.tsx",
+      "sources": [
+        {
+          "path": "src/main.tsx",
+          "line": 17,
+          "end_line": 37,
+          "label": "createRoot 渲染"
+        },
+        {
+          "path": "src/App.tsx",
+          "line": 176,
+          "end_line": 180,
+          "label": "App 与全局状态"
+        }
+      ]
+    },
+    {
+      "id": "i18n",
+      "type": "frontend",
+      "label": "i18n 初始化",
+      "sublabel": "i18next · 10 种语言",
+      "sources": [
+        {
+          "path": "src/i18n.ts",
+          "line": 1,
+          "end_line": 40,
+          "label": "语言资源初始化"
+        },
+        {
+          "path": "src/main.tsx",
+          "line": 19,
+          "end_line": 34,
+          "label": "I18nextProvider"
+        }
+      ]
+    },
+    {
+      "id": "theme",
+      "type": "frontend",
+      "label": "主题初始化",
+      "sublabel": "暗色模式 · 首屏防闪烁",
+      "sources": [
+        {
+          "path": "src/utils/darkMode.ts",
+          "line": 1,
+          "end_line": 40,
+          "label": "initTheme"
+        },
+        {
+          "path": "src/main.tsx",
+          "line": 22,
+          "end_line": 27,
+          "label": "渲染前初始化"
+        }
+      ]
+    },
+    {
+      "id": "router",
+      "type": "frontend",
+      "label": "路由层",
+      "sublabel": "React Router 5 · 懒加载",
+      "sources": [
+        {
+          "path": "src/routers/index.tsx",
+          "line": 29,
+          "end_line": 73,
+          "label": "页面懒加载"
+        },
+        {
+          "path": "src/routers/index.tsx",
+          "line": 150,
+          "end_line": 180,
+          "label": "权限守卫与就地 403"
+        }
+      ]
+    },
+    {
+      "id": "pages",
+      "type": "frontend",
+      "label": "页面模块",
+      "sublabel": "SideMenu · 告警 / 事件 / 数据源",
+      "sources": [
+        {
+          "path": "src/pages",
+          "label": "页面目录"
+        },
+        {
+          "path": "src/routers/index.tsx",
+          "line": 74,
+          "end_line": 100,
+          "label": "动态页面与扩展包"
+        }
+      ]
+    },
+    {
+      "id": "components",
+      "type": "frontend",
+      "label": "通用组件",
+      "sublabel": "TimeRangePicker · BusinessGroup",
+      "sources": [
+        {
+          "path": "src/components",
+          "label": "通用组件目录"
+        }
+      ]
+    },
+    {
+      "id": "aichat",
+      "type": "frontend",
+      "label": "AI 助手容器",
+      "sublabel": "AiChatProvider · 全局会话",
+      "sources": [
+        {
+          "path": "src/App.tsx",
+          "line": 375,
+          "end_line": 409,
+          "label": "Provider 与容器"
+        },
+        {
+          "path": "src/components/AiChatNG",
+          "label": "AiChatNG 组件"
+        }
+      ]
+    },
+    {
+      "id": "services",
+      "type": "frontend",
+      "label": "API 服务层",
+      "sublabel": "services/* 按域封装",
+      "sources": [
+        {
+          "path": "src/services/index.ts",
+          "line": 1,
+          "end_line": 17,
+          "label": "服务统一出口"
+        },
+        {
+          "path": "src/services",
+          "label": "领域服务目录"
+        }
+      ]
+    },
+    {
+      "id": "request",
+      "type": "frontend",
+      "label": "请求拦截器",
+      "sublabel": "umi-request · Bearer · basePrefix",
+      "sources": [
+        {
+          "path": "src/utils/request.tsx",
+          "line": 144,
+          "end_line": 169,
+          "label": "请求拦截与鉴权头"
+        },
+        {
+          "path": "src/utils/request.tsx",
+          "line": 174,
+          "end_line": 220,
+          "label": "响应解包与错误处理"
+        }
+      ]
+    },
+    {
+      "id": "state",
+      "type": "frontend",
+      "label": "全局状态",
+      "sublabel": "CommonStateContext · 业务组 / 数据源",
+      "sources": [
+        {
+          "path": "src/App.tsx",
+          "line": 174,
+          "end_line": 205,
+          "label": "Context 与初始状态"
+        },
+        {
+          "path": "src/App.tsx",
+          "line": 375,
+          "end_line": 405,
+          "label": "Provider 注入"
+        }
+      ]
+    },
+    {
+      "id": "api",
+      "type": "external",
+      "label": "Nightingale API",
+      "sublabel": "/api/n9e · Bearer"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "n9e-fe 单页应用",
+      "wraps": [
+        "entry",
+        "i18n",
+        "theme",
+        "router",
+        "pages",
+        "components",
+        "aichat",
+        "services",
+        "request",
+        "state"
+      ],
+      "pad": 22
+    }
+  ],
+  "connections": [
+    {
+      "from": "browser",
+      "to": "entry",
+      "label": "加载 SPA"
+    },
+    {
+      "from": "entry",
+      "to": "i18n",
+      "label": "初始化语言"
+    },
+    {
+      "from": "entry",
+      "to": "theme",
+      "label": "初始化主题"
+    },
+    {
+      "from": "entry",
+      "to": "router",
+      "label": "挂载路由",
+      "variant": "emphasis"
+    },
+    {
+      "from": "entry",
+      "to": "state",
+      "label": "提供全局上下文"
+    },
+    {
+      "from": "entry",
+      "to": "aichat",
+      "label": "挂载全局会话"
+    },
+    {
+      "from": "pages",
+      "to": "components",
+      "label": "复用组件"
+    },
+    {
+      "from": "pages",
+      "to": "services",
+      "label": "调用领域 API"
+    },
+    {
+      "from": "pages",
+      "to": "state",
+      "label": "读写业务组"
+    },
+    {
+      "from": "pages",
+      "to": "aichat",
+      "label": "唤起问答"
+    },
+    {
+      "from": "aichat",
+      "to": "services",
+      "label": "会话 / 消息 API",
+      "variant": "dashed"
+    },
+    {
+      "from": "services",
+      "to": "request",
+      "label": "统一请求"
+    },
+    {
+      "from": "request",
+      "to": "api",
+      "label": "REST · Bearer",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "技术栈（2026-12 最新）",
+      "items": [
+        "React 18.3 + React Router 5.2 + Ant Design 4.21，构建是 Vite + tsc",
+        "请求层是 umi-request；Authorization 与 X-Language 由拦截器统一注入",
+        "全局状态仍是 Context + useState，没有 Redux / Zustand"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "最近两版的结构变化",
+      "items": [
+        "AI 助手从页面级组件升级成全局 AiChatProvider + 容器，挂在路由之外，任意页面都能唤起",
+        "路由页面全部 React.lazy；动态页面与扩展包在启动时合并，未登录不会把整棵依赖树拉起",
+        "权限不足时不再 push('/403')，改为就地渲染错误页，避免丢掉当前 URL"
+      ]
+    }
+  ]
+}
