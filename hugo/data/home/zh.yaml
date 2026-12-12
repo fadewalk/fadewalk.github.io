@@ -29,7 +29,7 @@ knowledge:
   eyebrow: 知识库
   title: 三套笔记，按主题读下去
   desc: 每套都按目录顺序排好，从第一页能一直读到最后一页。
-  columns: 2
+  columns: 3
   link_label: 打开
   items:
     - title: 数据分析笔记
@@ -55,7 +55,7 @@ projects:
   eyebrow: 项目与图集
   title: 开源工具与架构图集
   desc: 全部在 GitHub 开源，Issue 和 PR 都收。
-  columns: 3
+  columns: 2
   link_label: 打开
   items:
     - title: 更夫 Gengfu
