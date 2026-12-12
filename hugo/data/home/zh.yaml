@@ -11,7 +11,7 @@ hero:
   align: center
   title_lines:
     - 工程札记
-  lead: 工程、AI 与数据方向的长期整理：四套知识库、两个开源项目、两套架构图集，持续更新。
+  lead: 工程、AI 与数据方向的长期整理：三套知识库、两个开源项目、两套架构图集，持续更新。
   note: 最近更新 2026-12-11
   note_icon: fa-regular fa-clock
   actions:
@@ -20,14 +20,14 @@ hero:
 
 metrics:
   items:
-    - { value: 4, label: 知识库, desc: '统计 / AI 基建 / 学习计划 / 课程', icon: fa-solid fa-book }
+    - { value: 3, label: 知识库, desc: '统计 / AI 基建 / 课程', icon: fa-solid fa-book }
     - { value: 2, label: 开源项目, desc: '告警 / 多集群', icon: fa-solid fa-cube }
     - { value: 2, label: 架构图集, desc: 'BK-Lite 13 张 · 夜莺 8 张', icon: fa-solid fa-sitemap }
     - { value: 7, label: 个站点, desc: '全部托管在 GitHub Pages', icon: fa-solid fa-globe }
 
 knowledge:
   eyebrow: 知识库
-  title: 四套笔记，按主题读下去
+  title: 三套笔记，按主题读下去
   desc: 每套都按目录顺序排好，从第一页能一直读到最后一页。
   columns: 2
   link_label: 打开
@@ -43,12 +43,6 @@ knowledge:
       icon: fa-solid fa-microchip
       desc: AI 基础设施知识库：GPU 硬件架构、CUDA / DPU / NPU 编程、大模型、RAG 与 AI Agent。
       url: 'https://fadewalk.github.io/AI-fundamentals/'
-      external: true
-    - title: 学习计划与笔记
-      meta: '知识库 · 2026-12-07'
-      icon: fa-solid fa-list-check
-      desc: 按阶段推进的学习计划与配套笔记。
-      url: 'https://fadewalk.github.io/study/'
       external: true
     - title: AI Infra 可视化学习课程
       meta: '知识库 · 2026-12-05'

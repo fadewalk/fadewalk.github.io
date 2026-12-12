@@ -42,7 +42,6 @@ GitHub Pages 从 `main` 根目录发布，推送后即生效。`hugo/public/` �
 |------|------|------|------|
 | 2026-12-08 | 知识库 | 数据分析笔记 | https://fadewalk.github.io/data-analysis-notes/ |
 | 2026-12-07 | 知识库 | AI-Fundamentals 知识库 | https://fadewalk.github.io/AI-fundamentals/ |
-| 2026-12-07 | 知识库 | 学习计划与笔记 | https://fadewalk.github.io/study/ |
 | 2026-12-05 | 知识库 | AI Infra 可视化学习课程 | https://fadewalk.github.io/ai-infra-visual-course/ |
 | 2026-12-01 | 项目 | 更夫 Gengfu | https://fadewalk.github.io/gengfu/ |
 | 2026-11-27 | 项目 | KubeOsprey | https://fadewalk.github.io/kube-osprey/ |
