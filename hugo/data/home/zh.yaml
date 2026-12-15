@@ -32,11 +32,11 @@ knowledge:
   columns: 3
   link_label: 打开
   items:
-    - title: KubeBuilder 可视化教程
+    - title: AI Infra Atlas · 云原生 AI 基础设施地图
       meta: '知识库 · 2026-12-15'
-      icon: fa-solid fa-cubes
-      desc: 从 CRD、Controller 到 Reconcile 循环：用架构图、交互模拟和精简代码拆解 Kubernetes Operator 入门路径。
-      url: 'https://fadewalk.github.io/kubebuilder-visual-guide/'
+      icon: fa-solid fa-map
+      desc: 从 GPU 到 Token 的七层生态地图：算力接入、队列调度、训练编排、推理服务、存储网络与平台底座，66 个组件归位，配架构图与选型判断。
+      url: 'https://fadewalk.github.io/ai-infra-atlas/'
       external: true
     - title: 数据分析笔记
       meta: '知识库 · 2026-12-08'
