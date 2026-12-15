@@ -32,7 +32,7 @@ knowledge:
   columns: 3
   link_label: 打开
   items:
-    - title: AI Infra Atlas · 云原生 AI 基础设施地图
+    - title: AI Infra Atlas · 基础设施地图
       meta: '知识库 · 2026-12-15'
       icon: fa-solid fa-map
       desc: 从 GPU 到 Token 的七层生态地图：算力接入、队列调度、训练编排、推理服务、存储网络与平台底座，66 个组件归位，配架构图与选型判断。
