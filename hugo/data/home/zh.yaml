@@ -11,8 +11,8 @@ hero:
   align: center
   title_lines:
     - 工程札记
-  lead: 工程、AI 与数据方向的长期整理：三套知识库、两个开源项目、两套架构图集，持续更新。
-  note: 最近更新 2026-12-11
+  lead: 工程、AI 与数据方向的长期整理：四套知识库、两个开源项目、两套架构图集，持续更新。
+  note: 最近更新 2026-12-15
   note_icon: fa-regular fa-clock
   actions:
     - { label: 浏览知识库, url: '#knowledge', icon: fa-solid fa-book-open, style: primary }
@@ -20,18 +20,24 @@ hero:
 
 metrics:
   items:
-    - { value: 3, label: 知识库, desc: '统计 / AI 基建 / 课程', icon: fa-solid fa-book }
+    - { value: 4, label: 知识库, desc: '统计 / AI 基建 / 课程 / K8s', icon: fa-solid fa-book }
     - { value: 2, label: 开源项目, desc: '告警 / 多集群', icon: fa-solid fa-cube }
     - { value: 2, label: 架构图集, desc: 'BK-Lite 13 张 · 夜莺 8 张', icon: fa-solid fa-sitemap }
-    - { value: 7, label: 个站点, desc: '全部托管在 GitHub Pages', icon: fa-solid fa-globe }
+    - { value: 8, label: 个站点, desc: '全部托管在 GitHub Pages', icon: fa-solid fa-globe }
 
 knowledge:
   eyebrow: 知识库
-  title: 三套笔记，按主题读下去
+  title: 四套笔记，按主题读下去
   desc: 每套都按目录顺序排好，从第一页能一直读到最后一页。
   columns: 3
   link_label: 打开
   items:
+    - title: KubeBuilder 可视化教程
+      meta: '知识库 · 2026-12-15'
+      icon: fa-solid fa-cubes
+      desc: 从 CRD、Controller 到 Reconcile 循环：用架构图、交互模拟和精简代码拆解 Kubernetes Operator 入门路径。
+      url: 'https://fadewalk.github.io/kubebuilder-visual-guide/'
+      external: true
     - title: 数据分析笔记
       meta: '知识库 · 2026-12-08'
       icon: fa-solid fa-chart-line
